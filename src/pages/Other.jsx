@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Page, Timeline, AwardCard, Reveal } from '../components/ui'
 import ContactForm from '../components/ContactForm'
+import Portrait from '../components/Portrait'
+import { Subjects as SubjectIndex, Stages } from '../components/Showcase'
 import * as d from '../data/profile'
 
 const { profile } = d
@@ -9,7 +11,7 @@ const Youtube = () => <a className="btn gold" href={profile.youtube} target="_bl
 export const About = () => (
   <Page title="About Me" intro={`${profile.role}, ${profile.college}.`}>
     <div className="about">
-      <img src="/portrait.jpg" alt={`Portrait of ${profile.name}`} width="242" height="310" />
+      <Portrait />
       <div className="prose">
         <h2>Biography</h2>
         <p>{profile.name} is an {profile.role} at {profile.college}. She holds a Ph.D from Manonmaniam Sundaranar University and has qualified SET. She has taught commerce for 14 years, guides doctoral research, has written textbooks and runs the e-learning channel {profile.channel}.</p>
@@ -40,7 +42,7 @@ export const Experience = () => (
 
 export const Subjects = () => (
   <Page title="Subjects Handled" intro="Courses taught to commerce students.">
-    <ul className="grid">{d.subjects.map((s) => <li className="card subject" key={s}><h3>{s}</h3></li>)}</ul>
+    <SubjectIndex />
   </Page>
 )
 
@@ -50,7 +52,7 @@ export const Guidance = () => (
     {d.scholars.map(([name, title, start, status, mode, note]) => (
       <Reveal key={name}><article className="row">
         <span className="when">Began {start}</span>
-        <div><h3>{name}</h3><p>{title}</p><p className="tags"><span className="status">{status}</span><span>{mode}</span>{note && <span>{note}</span>}</p></div>
+        <div><h3>{name}</h3><p>{title}</p><p className="tags"><span className="status">{status}</span><span>{mode}</span>{note && <span>{note}</span>}</p><Stages status={status} /></div>
       </article></Reveal>
     ))}
     <p><Link to="/responsibilities">Doctoral committee memberships</Link></p>
@@ -70,7 +72,7 @@ export const Books = () => (
 
 export const Awards = () => (
   <Page title="Awards & Recognitions" intro="Honours received in 2022 and 2024.">
-    <ol className="timeline">{d.awards.map((a) => <li key={a[1]}><Reveal><AwardCard award={a} /></Reveal></li>)}</ol>
+    <div className="award-grid">{d.awards.map((a) => <Reveal key={a[1]}><AwardCard award={a} /></Reveal>)}</div>
   </Page>
 )
 

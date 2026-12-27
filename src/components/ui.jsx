@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, useInView, animate, useReducedMotion } from 'framer-motion'
 import { profile } from '../data/profile'
+import { pages } from '../data/site'
+import Icon from './Icon'
 
 export function useMeta(title, description) {
   useEffect(() => {
@@ -16,10 +18,14 @@ export const Reveal = ({ children, className }) => (
 
 export function Page({ title, intro, children }) {
   useMeta(title, `${title} of ${profile.name}, ${profile.role}, ${profile.college}. ${intro}`)
+  const { pathname } = useLocation()
+  const icon = Object.values(pages).find(([to]) => to === pathname)?.[3]
   return (
     <>
       <div className="page-head">
+        <div className="ledger" aria-hidden="true" />
         <div className="wrap">
+          {icon && <div className="emblem" aria-hidden="true"><Icon name={icon} size={150} /></div>}
           <nav aria-label="Breadcrumb" className="crumbs"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
           <h1>{title}</h1>
           <p>{intro}</p>
@@ -69,7 +75,10 @@ export const Timeline = ({ items }) => (
 )
 
 export const AwardCard = ({ award: [when, title, by] }) => (
-  <article className="card award"><time>{when}</time><h3>{title}</h3><p>{by}</p></article>
+  <article className="award">
+    <span className="medal" aria-hidden="true">{when.slice(-4)}</span>
+    <div><h3>{title}</h3><p>{by}</p><time>{when}</time></div>
+  </article>
 )
 
 export function PublicationCard({ p }) {

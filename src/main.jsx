@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useScroll } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Icon from './components/Icon'
@@ -30,6 +30,7 @@ function Arrive({ children }) {
 
 function App() {
   const location = useLocation()
+  const { scrollYProgress } = useScroll()
   const [deep, setDeep] = useState(false)
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setDeep(!e.isIntersecting))
@@ -40,6 +41,7 @@ function App() {
     <>
       <div id="top" />
       <a className="skip" href="#main">Skip to content</a>
+      <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <Navbar />
       <main id="main">
         <AnimatePresence mode="wait">

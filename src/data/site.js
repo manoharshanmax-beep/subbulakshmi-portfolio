@@ -21,8 +21,8 @@ export const pages = {
 }
 
 export const groups = {
-  about: ['About', ['about', 'qualifications', 'experience', 'contact']],
-  research: ['Research', ['publications', 'conference', 'guidance', 'scholars', 'editorial', 'books']],
-  teaching: ['Teaching', ['subjects', 'experience', 'videos', 'methodology']],
-  achievements: ['Achievements', ['awards', 'talks', 'fdp', 'duties', 'programmes']],
+  about: ['About', 'Who she is and how she got here.', ['about', 'qualifications', 'experience', 'contact']],
+  research: ['Research', 'Papers, books and doctoral guidance.', ['publications', 'conference', 'guidance', 'scholars', 'editorial', 'books']],
+  teaching: ['Teaching', 'What she teaches and how.', ['subjects', 'experience', 'videos', 'methodology']],
+  achievements: ['Achievements', 'Honours, talks and service.', ['awards', 'talks', 'fdp', 'duties', 'programmes']],
 }

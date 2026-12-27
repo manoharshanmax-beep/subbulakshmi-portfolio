@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useState } from 'react'
 import { Page, PublicationCard } from '../components/ui'
 import { Search, Select, Paged } from '../components/Filters'
+import { YearChart } from '../components/Showcase'
 import { publications, categories } from '../data/publications'
 import { engagements, formatDate } from '../data/engagements'
 
@@ -11,7 +12,7 @@ const has = (obj, q) => Object.values(obj).join(' ').toLowerCase().includes(q.tr
 export function Publications() {
   const [params, setParams] = useSearchParams()
   const type = categories.find((c) => c[0] === params.get('type')) || categories[0]
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(params.get('q') ?? '')
   const [year, setYear] = useState('')
   const items = publications
     .filter((p) => type[2](p) && has(p, q) && (!year || String(p.year ?? 'Not stated') === year))
@@ -34,12 +35,14 @@ export function Publications() {
 }
 
 export function Talks() {
-  const [q, setQ] = useState('')
-  const [year, setYear] = useState('')
+  const [params] = useSearchParams()
+  const [q, setQ] = useState(params.get('q') ?? '')
+  const [year, setYear] = useState(params.get('year') ?? '')
   const [level, setLevel] = useState('')
   const items = engagements.filter((e) => has(e, q) && (!year || String(e.year) === year) && (!level || e.level.toLowerCase().includes(level.toLowerCase())))
   return (
     <Page title="Resource Person & Guest Lectures" intro="Invited talks, FDP sessions, chairing and judging from 2021 to 2026.">
+      <YearChart value={year} onSelect={(y) => setYear(y === year ? '' : y)} />
       <div className="filters">
         <Search label="Search institution or topic" value={q} onChange={setQ} />
         <Select label="Year" value={year} onChange={setYear} options={unique(engagements.map((e) => String(e.year)))} />

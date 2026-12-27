@@ -13,10 +13,10 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="wrap">
-        <Link to="/" className="brand" onClick={() => setMenu(false)}>{profile.name}</Link>
+        <Link to="/" className="brand" onClick={() => setMenu(false)}><i aria-hidden="true">TSS</i>{profile.name}</Link>
         <nav aria-label="Main" className="desk">
           <NavLink to="/" end>Home</NavLink>
-          {Object.entries(groups).map(([id, [title, keys]]) => (
+          {Object.entries(groups).map(([id, [title, , keys]]) => (
             <button key={id} className={active(keys.filter((k) => k !== 'contact')) ? 'active' : ''} onClick={() => setPanel(id)} aria-haspopup="dialog">{title}</button>
           ))}
           <NavLink to="/contact">Contact</NavLink>
@@ -26,7 +26,7 @@ export default function Navbar() {
       {menu && (
         <nav className="mobile" aria-label="Mobile" onClick={(e) => e.target.closest('a') && setMenu(false)}>
           <NavLink to="/" end>Home</NavLink>
-          {Object.entries(groups).map(([id, [title, keys]]) => (
+          {Object.entries(groups).map(([id, [title, , keys]]) => (
             <details key={id} open={active(keys)}>
               <summary>{title}</summary>
               {keys.filter((k) => k !== 'contact').map((k) => <Link key={k} to={pages[k][0]}>{pages[k][1]}</Link>)}

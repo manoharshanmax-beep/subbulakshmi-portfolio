@@ -28,7 +28,12 @@ export const experience = [
   ['December 2010 to 2015', 'Sri Sarada College for Women, Tirunelveli', 'Assistant Professor, Department of Commerce'],
 ]
 
-export const subjects = ['Business Management', 'Human Resource Management', 'Marketing', 'Corporate Accounting I & II', 'Advanced Corporate Accounting', 'Business Communication', 'Advanced Financial Accounting', 'Banking Theory, Law & Practice', 'Business Law', 'Company Law I & II', 'Organizational Behaviour', 'Capital Market']
+export const subjectGroups = [
+  ['Accounting and finance', ['Corporate Accounting I & II', 'Advanced Corporate Accounting', 'Advanced Financial Accounting', 'Banking Theory, Law & Practice', 'Capital Market']],
+  ['Management and marketing', ['Business Management', 'Human Resource Management', 'Marketing', 'Organizational Behaviour', 'Business Communication']],
+  ['Law', ['Business Law', 'Company Law I & II']],
+]
+export const subjects = subjectGroups.flatMap(([, list]) => list)
 
 export const scholars = [
   ['Mrs. V. Ulagammal', 'A study on job satisfaction and OCB among private school teachers in Tirunelveli District', 'January 2018', 'Awarded', 'Part-time'],
